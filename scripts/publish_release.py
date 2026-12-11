@@ -9,7 +9,7 @@ from pathlib import Path
 
 from release_integrity import BUNDLES, EVIDENCE, artifacts, digest, exact, require
 
-REPO = "lloydsmart/retromount"
+REPO = "lloydsmart/retromount-release-rehearsal"
 API = "repos/" + REPO
 
 

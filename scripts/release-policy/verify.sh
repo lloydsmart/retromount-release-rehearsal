@@ -5,7 +5,7 @@ version=${1:?release version}
 commit=${2:?authorised commit}
 python3 -B scripts/release_integrity.py validate dist "$version" "$commit" --authenticated
 cd dist
-repo=lloydsmart/retromount
+repo=lloydsmart/retromount-release-rehearsal
 workflow="$repo/.github/workflows/release.yml"
 ref="refs/tags/v$version"
 issuer=https://token.actions.githubusercontent.com

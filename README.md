@@ -1,13 +1,17 @@
-# 🎮 RetroMount
+# Retromount release rehearsal
+
+This disposable repository exercises the Retromount release process. All tags,
+packages and verification identities here are fixture-only. The upstream project
+and official distributions are at [Retromount](https://github.com/lloydsmart/retromount).
 
 ![Rust](https://img.shields.io/badge/Rust-stable-orange)
-[![CI](https://github.com/lloydsmart/retromount/actions/workflows/validate-rust.yml/badge.svg?branch=develop)](https://github.com/lloydsmart/retromount/actions/workflows/validate-rust.yml)
-[![Rust Lint](https://github.com/lloydsmart/retromount/actions/workflows/lint-rust.yml/badge.svg?branch=develop)](https://github.com/lloydsmart/retromount/actions/workflows/lint-rust.yml)
-[![Markdown Lint](https://github.com/lloydsmart/retromount/actions/workflows/lint-docs.yml/badge.svg?branch=develop)](https://github.com/lloydsmart/retromount/actions/workflows/lint-docs.yml)
-[![Actions Lint](https://github.com/lloydsmart/retromount/actions/workflows/lint-actions.yml/badge.svg?branch=develop)](https://github.com/lloydsmart/retromount/actions/workflows/lint-actions.yml)
-[![Shell Lint](https://github.com/lloydsmart/retromount/actions/workflows/lint-shell.yml/badge.svg?branch=develop)](https://github.com/lloydsmart/retromount/actions/workflows/lint-shell.yml)
-[![CodeQL](https://github.com/lloydsmart/retromount/actions/workflows/scan-codeql-rust.yml/badge.svg?branch=develop)](https://github.com/lloydsmart/retromount/actions/workflows/scan-codeql-rust.yml)
-[![License](https://img.shields.io/github/license/lloydsmart/retromount)](LICENSE)
+[![CI](https://github.com/lloydsmart/retromount-release-rehearsal/actions/workflows/validate-rust.yml/badge.svg?branch=main)](https://github.com/lloydsmart/retromount-release-rehearsal/actions/workflows/validate-rust.yml)
+[![Rust Lint](https://github.com/lloydsmart/retromount-release-rehearsal/actions/workflows/lint-rust.yml/badge.svg?branch=main)](https://github.com/lloydsmart/retromount-release-rehearsal/actions/workflows/lint-rust.yml)
+[![Markdown Lint](https://github.com/lloydsmart/retromount-release-rehearsal/actions/workflows/lint-docs.yml/badge.svg?branch=main)](https://github.com/lloydsmart/retromount-release-rehearsal/actions/workflows/lint-docs.yml)
+[![Actions Lint](https://github.com/lloydsmart/retromount-release-rehearsal/actions/workflows/lint-actions.yml/badge.svg?branch=main)](https://github.com/lloydsmart/retromount-release-rehearsal/actions/workflows/lint-actions.yml)
+[![Shell Lint](https://github.com/lloydsmart/retromount-release-rehearsal/actions/workflows/lint-shell.yml/badge.svg?branch=main)](https://github.com/lloydsmart/retromount-release-rehearsal/actions/workflows/lint-shell.yml)
+[![CodeQL](https://github.com/lloydsmart/retromount-release-rehearsal/actions/workflows/scan-codeql-rust.yml/badge.svg?branch=main)](https://github.com/lloydsmart/retromount-release-rehearsal/actions/workflows/scan-codeql-rust.yml)
+[![License](https://img.shields.io/github/license/lloydsmart/retromount-release-rehearsal)](LICENSE)
 
 > A virtual filesystem for retro game collections that can be mounted and transformed on-the-fly without duplicating files.
 
@@ -121,16 +125,16 @@ Retromount is under active development and progressing through a structured road
 For Ubuntu 24.04 amd64 (glibc 2.39), select a release tag. Use Bash, Git,
 GnuPG, Cosign 3 and a recent authenticated GitHub CLI. The following examples
 share one shell and download directory. The tag authorises the source. Its
-OpenPGP primary fingerprint is `02EBB31CC0032A86C2C0401A1534542E61DC82D3`.
+OpenPGP primary fingerprint is `6EC8A76D07304391BA78DB25114244C208A39799`.
 The trusted verifier and public key come from the repository's protected
 `main`. Sigstore verification uses its public trust roots and GitHub's OIDC
-issuer. [Retromount releases](https://github.com/lloydsmart/retromount/releases)
+issuer. [Retromount releases](https://github.com/lloydsmart/retromount-release-rehearsal/releases)
 
 ```bash
 set -euo pipefail
-tag=v0.1.0  # Set to the published tag you intend to use.
+tag=v0.0.950  # Set to the published tag you intend to use.
 version=${tag#v}
-repo=lloydsmart/retromount
+repo=lloydsmart/retromount-release-rehearsal
 workflow="$repo/.github/workflows/release.yml"
 ref="refs/tags/$tag"
 issuer=https://token.actions.githubusercontent.com
@@ -281,8 +285,8 @@ required. If FUSE is installed but `/dev/fuse` is absent, load the kernel module
 with `sudo modprobe fuse`.
 
 ```bash
-git clone https://github.com/lloydsmart/retromount.git
-cd retromount
+git clone https://github.com/lloydsmart/retromount-release-rehearsal.git
+cd retromount-release-rehearsal
 python3 -B scripts/stage_dev.py --cargo-provider
 ```
 

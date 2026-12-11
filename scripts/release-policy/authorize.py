@@ -7,7 +7,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
-PRIMARY = "02EBB31CC0032A86C2C0401A1534542E61DC82D3"
+PRIMARY = "6EC8A76D07304391BA78DB25114244C208A39799"
 KEY = Path(__file__).with_name("maintainer.asc")
 
 
