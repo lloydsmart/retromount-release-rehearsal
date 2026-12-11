@@ -89,6 +89,10 @@ def publish(directory, version, oid, commit, run_id):
     attached = remote_assets(release_id, directory, names)
     for name in sorted(names - attached):
         subprocess.run(["gh", "release", "upload", tag, str(directory / name), "--repo", REPO], check=True)
+        # Fixture-only interruption after two real uploads on the first attempt.
+        if (version == "0.0.950" and os.getenv("GITHUB_RUN_ATTEMPT") == "1"
+                and name == sorted(names)[1]):
+            raise RuntimeError("Fixture interruption after two draft asset uploads")
     check_draft()
     require(remote_assets(release_id, directory, names) == names, "Incomplete remote asset set")
     tag_check(tag, oid, commit)
