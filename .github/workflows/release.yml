@@ -16,7 +16,7 @@ env:
 
 jobs:
   authorize:
-    if: github.repository == 'lloydsmart/retromount' && github.event.created && !github.event.deleted
+    if: github.repository == 'lloydsmart/retromount-release-rehearsal' && github.event.created && !github.event.deleted
     runs-on: ubuntu-24.04
     outputs:
       commit: ${{ steps.tag.outputs.commit }}
@@ -36,12 +36,17 @@ jobs:
           AFTER: ${{ github.event.after }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/lloydsmart/retromount/branches/main --jq .protected | grep -Fx true
+          gh api repos/lloydsmart/retromount-release-rehearsal/branches/main --jq .protected | grep -Fx true
           policy=$(git rev-parse HEAD)
           git fetch --no-tags origin "$GITHUB_REF"
           test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse "$GITHUB_REF")"
           git worktree add --detach "$RUNNER_TEMP/candidate" FETCH_HEAD
           candidate=$(git -C "$RUNNER_TEMP/candidate" rev-parse HEAD)
+          jq --arg ref "$GITHUB_REF" --arg after "$AFTER" --arg event_sha "$GITHUB_SHA" \
+            --arg ref_oid "$(git rev-parse "$GITHUB_REF")" --arg peeled "$(git rev-parse "$GITHUB_REF^{commit}")" \
+            --arg checkout "$candidate" --arg policy "$policy" \
+            '{payload_ref:.ref,payload_after:.after,github_ref:$ref,after:$after,event_sha:$event_sha,ref_oid:$ref_oid,peeled:$peeled,checkout:$checkout,policy:$policy}' \
+            "$GITHUB_EVENT_PATH"
           git diff --exit-code "$policy" "$candidate" -- .github/workflows/release.yml .github/workflows/package-linux.yml
           python3 -B scripts/release-policy/authorize.py "$GITHUB_REF_NAME" "$GITHUB_SHA" "$AFTER" "$candidate" >> "$GITHUB_OUTPUT"
           echo "policy=$policy" >> "$GITHUB_OUTPUT"

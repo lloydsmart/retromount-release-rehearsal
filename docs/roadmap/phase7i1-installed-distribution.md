@@ -287,7 +287,7 @@ The maintainer signs an annotated `v<package version>` tag for a commit on
 protected `main`. Development continues on the default branch `develop`.
 The tag verifier runs from a separately checked-out revision of `main`,
 imports only the protected policy's public key in a temporary GnuPG home
-and matches the primary fingerprint `02EBB31CC0032A86C2C0401A1534542E61DC82D3`.
+and matches the primary fingerprint `6EC8A76D07304391BA78DB25114244C208A39799`.
 It checks the signed tag name, direct commit target, pushed ref, event SHA,
 detached candidate checkout, version and branch ancestry. GitHub event SHAs
 can identify a tag object or a commit. Publication retains the tag object ID
@@ -363,7 +363,7 @@ The following controls are mandatory prerequisites for tag-triggered releases.
    `release-publication`; restrict both to selected **tag** pattern `v*`,
    configure required reviewers and disable administrative bypass. Immediately
    before approving publication, confirm the tag, run ID and audit result,
-   then verify that immutable releases are enabled with `gh api repos/lloydsmart/retromount/immutable-releases`
+   then verify that immutable releases are enabled with `gh api repos/lloydsmart/retromount-release-rehearsal/immutable-releases`
    using an administrator's read access. If disabled, an administrator can
    enable **Settings → General → Releases → Enable release immutability**.
    Keep the workflow token limited to its declared job permissions.

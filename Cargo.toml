@@ -8,7 +8,7 @@ zip = { path = "crates/zip-provider/vendor/zip-9.9.0" }
 
 [package]
 name = "retromount"
-version = "0.1.0"
+version = "0.0.950"
 edition = "2021"
 authors = [
     "Lloyd Smart [lloydsmart@users.noreply.github.com](mailto:lloydsmart@users.noreply.github.com)",
