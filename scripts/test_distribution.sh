@@ -25,6 +25,8 @@ runuser -u nobody -- python3 -I /verify_distribution.py "$work/moved prefix" "${
 
 apt-get install -qy --no-install-recommends /dist/*.deb
 dpkg-query -W -f='Installed ${Package} ${Version} ${Architecture}\n' retromount
+# Fixture fault: corrupt the installed executable in the disposable test container.
+printf '\n' >>/usr/bin/retromount
 dpkg --verify retromount | tee dpkg-verify.txt
 test ! -s dpkg-verify.txt
 runuser -u nobody -- python3 -I /verify_distribution.py /usr "${args[@]}"
