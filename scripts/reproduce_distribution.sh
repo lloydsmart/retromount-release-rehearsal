@@ -54,6 +54,8 @@ for run in first second-independent; do
             sha256sum -c SHA256SUMS
         '
 done
+# Fixture fault: change the second checksum file after both builds verify.
+printf '\n' >>"$work/second-independent/dist/SHA256SUMS"
 python3 -B scripts/compare_distributions.py "$work/first/dist" "$work/second-independent/dist" |
     tee "$work/comparison.json"
 version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["package"]["version"])')
