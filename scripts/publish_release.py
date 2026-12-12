@@ -75,9 +75,10 @@ def publish(directory, version, oid, commit, run_id):
     if matches:
         release = matches[0]
     else:
-        subprocess.run(["gh", "release", "create", tag, "--repo", REPO, "--draft", "--verify-tag",
-                        "--target", commit, "--title", tag, "--notes", body], check=True)
-        release, = [r for r in pages("releases") if r["tag_name"] == tag]
+        tag_check(tag, oid, commit)
+        release = api("releases", "--method", "POST", "-f", "tag_name=" + tag,
+                      "-f", "target_commitish=" + commit, "-f", "name=" + tag,
+                      "-f", "body=" + body, "-F", "draft=true")
     release_id = release["id"]
 
     def check_draft():
@@ -90,7 +91,7 @@ def publish(directory, version, oid, commit, run_id):
     for name in sorted(names - attached):
         subprocess.run(["gh", "release", "upload", tag, str(directory / name), "--repo", REPO], check=True)
         # Fixture-only interruption after two real uploads on the first attempt.
-        if (version == "0.0.950" and os.getenv("GITHUB_RUN_ATTEMPT") == "1"
+        if (version == "0.0.951" and os.getenv("GITHUB_RUN_ATTEMPT") == "1"
                 and name == sorted(names)[1]):
             raise RuntimeError("Fixture interruption after two draft asset uploads")
     check_draft()
