@@ -132,7 +132,7 @@ issuer. [Retromount releases](https://github.com/lloydsmart/retromount-release-r
 
 ```bash
 set -euo pipefail
-tag=v0.0.950  # Set to the published tag you intend to use.
+tag=v0.0.951  # Set to the published tag you intend to use.
 version=${tag#v}
 repo=lloydsmart/retromount-release-rehearsal
 workflow="$repo/.github/workflows/release.yml"
