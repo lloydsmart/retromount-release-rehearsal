@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from fixture_draft_cases import VERSIONS, prepare_negative
 from release_integrity import BUNDLES, EVIDENCE, artifacts, digest, exact, require
 
 REPO = "lloydsmart/retromount-release-rehearsal"
@@ -75,9 +76,12 @@ def publish(directory, version, oid, commit, run_id):
     if matches:
         release = matches[0]
     else:
-        subprocess.run(["gh", "release", "create", tag, "--repo", REPO, "--draft", "--verify-tag",
-                        "--target", commit, "--title", tag, "--notes", body], check=True)
-        release, = [r for r in pages("releases") if r["tag_name"] == tag]
+        tag_check(tag, oid, commit)
+        release = api("releases", "--method", "POST", "-f", "tag_name=" + tag,
+                      "-f", "target_commitish=" + commit, "-f", "name=" + tag,
+                      "-f", "body=" + body, "-F", "draft=true")
+        if version in VERSIONS:
+            prepare_negative(api, REPO, release, directory, version, oid, commit, run_id, body)
     release_id = release["id"]
 
     def check_draft():
@@ -87,10 +91,12 @@ def publish(directory, version, oid, commit, run_id):
 
     check_draft()
     attached = remote_assets(release_id, directory, names)
+    if version in VERSIONS:
+        raise AssertionError("Expected native draft refusal before uploads")
     for name in sorted(names - attached):
         subprocess.run(["gh", "release", "upload", tag, str(directory / name), "--repo", REPO], check=True)
         # Fixture-only interruption after two real uploads on the first attempt.
-        if (version == "0.0.950" and os.getenv("GITHUB_RUN_ATTEMPT") == "1"
+        if (version == "0.0.951" and os.getenv("GITHUB_RUN_ATTEMPT") == "1"
                 and name == sorted(names)[1]):
             raise RuntimeError("Fixture interruption after two draft asset uploads")
     check_draft()
@@ -106,4 +112,15 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     for field in ("version", "oid", "commit"):
         parser.add_argument(field)
-    publish(**vars(parser.parse_args()), run_id=os.environ["GITHUB_RUN_ID"])
+    args = vars(parser.parse_args())
+    run_id = os.environ["GITHUB_RUN_ID"]
+    publish(**args, run_id=run_id)
+    if args["version"] == "0.0.951" and os.environ["GITHUB_RUN_ATTEMPT"] != "1":
+        try:
+            publish(**args, run_id=run_id)
+        except ValueError as exc:
+            if str(exc) != "Existing release is published or belongs to a different transaction":
+                raise
+            print("Fixture confirmed the published release was refused by its transaction guard")
+        else:
+            raise AssertionError("The publisher accepted an already-published release")
